@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Card</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="card-container">
+
+    <div>
+
+        <!-- 💳 CARD -->
+        <div class="card">
+            <div class="card-inner">
+
+                <div class="card-front">
+                    <h3>💎 ASTRA BANK</h3>
+                    <div class="card-number">1234 5678 9012 3456</div>
+                    <div class="card-name" id="cardName">NAME</div>
+                    <div class="card-expiry">12/28</div>
+                </div>
+
+                <div class="card-back">
+                    <h3>CVV</h3>
+                    <p>***</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 🔙 BACK BUTTON -->
+        <button onclick="goBack()" style="margin-top:20px;">
+            ⬅ Back
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+let user = JSON.parse(localStorage.getItem("user"));
+
+if (user) {
+    document.getElementById("cardName").innerText = user.name;
+}
+
+/* BACK FUNCTION */
+function goBack() {
+    window.location.href = "../index.html";
+}
+
+</script>
+
+</body>
+</html>

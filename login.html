@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - AI Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="fade-in">
+
+<div class="container">
+
+    <div class="glass">
+
+        <h1>💎 ASTRA AI BANK</h1>
+        <h2>Login</h2>
+
+        <input type="text" id="username" placeholder="Enter Username">
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <button onclick="login()">Login</button>
+
+    </div>
+
+</div>
+
+<script>
+
+function login() {
+    let username = document.getElementById("username").value.trim();
+
+    // username required
+    if (!username) {
+        alert("Enter username");
+        return;
+    }
+
+    // 🔥 USER CREATE (balance = 0 FIX)
+    let user = {
+        name: username,
+        balance: 0,
+        history: [],
+        portfolio: []
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

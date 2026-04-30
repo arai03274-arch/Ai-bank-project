@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="fade-in">
+
+<div class="container">
+
+    <div class="glass">
+
+        <h1>💎 ASTRA AI BANK</h1>
+        <h3 id="username"></h3>
+
+        <div class="grid">
+
+            <div class="box" onclick="go('pages/deposit.html')">💰 Deposit</div>
+            <div class="box" onclick="go('pages/withdraw.html')">💸 Withdraw</div>
+            <div class="box" onclick="go('pages/balance.html')">⚖ Balance</div>
+            <div class="box" onclick="go('pages/history.html')">📊 History</div>
+            <div class="box" onclick="go('pages/investment.html')">📈 Investments</div>
+            <div class="box" onclick="go('pages/portfolio.html')">💼 Portfolio</div>
+
+            <!-- 💳 CARD BUTTON -->
+            <div class="box" onclick="go('pages/card.html')">💳 Card</div>
+
+        </div>
+
+        <h2 id="balance"></h2>
+
+        <button onclick="logout()">Logout</button>
+
+    </div>
+
+</div>
+
+<script>
+
+function getUser() {
+    return JSON.parse(localStorage.getItem("user"));
+}
+
+let user = getUser();
+
+if (!user) {
+    window.location.href = "login.html";
+} else {
+    updateUI();
+}
+
+function updateUI() {
+    let user = getUser();
+    if (!user) return;
+
+    document.getElementById("username").innerText =
+        "Welcome, " + (user.name || "User");
+
+    document.getElementById("balance").innerText =
+        "Balance: ₹" + user.balance;
+}
+
+setInterval(updateUI, 2000);
+
+function go(page) {
+    window.location.href = page;
+}
+
+function logout() {
+    if (confirm("Logout?")) {
+        localStorage.clear();
+        window.location.href = "login.html";
+    }
+}
+
+</script>
+
+</body>
+</html>

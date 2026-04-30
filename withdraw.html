@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Withdraw</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="withdraw-page">
+
+<!-- BACK BUTTON -->
+<button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+<div class="page-center">
+
+    <div class="glass-card">
+
+        <h2>💸 Withdraw Money</h2>
+
+        <input type="number" id="amount" placeholder="Enter amount">
+
+        <button onclick="withdraw()">Withdraw</button>
+
+        <p id="msg"></p>
+
+    </div>
+
+</div>
+
+<script>
+function goBack() {
+    window.location.href = "../index.html";
+}
+
+function withdraw() {
+    let amt = parseInt(document.getElementById("amount").value);
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if (!amt || amt <= 0) {
+        document.getElementById("msg").innerText = "❌ Invalid amount";
+        return;
+    }
+
+    if (amt > user.balance) {
+        document.getElementById("msg").innerText = "❌ Insufficient balance";
+        return;
+    }
+
+    user.balance -= amt;
+    user.history.push("Withdraw ₹" + amt);
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    document.getElementById("msg").innerText = "✅ Success";
+
+    setTimeout(() => {
+        window.location.href = "../index.html";
+    }, 800);
+}
+</script>
+
+</body>
+</html>

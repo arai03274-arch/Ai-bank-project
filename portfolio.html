@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="investment-page">
+
+<button class="back-btn" onclick="back()">⬅ Back</button>
+
+<div class="container">
+    <div class="glass">
+
+        <h1>💼 My Portfolio</h1>
+
+        <div id="portfolioList"></div>
+
+    </div>
+</div>
+
+<script>
+
+let user = JSON.parse(localStorage.getItem("user"));
+let box = document.getElementById("portfolioList");
+
+if (!user || !user.portfolio || user.portfolio.length === 0) {
+    box.innerHTML = "<p>No investments yet</p>";
+} else {
+
+    user.portfolio.forEach(p => {
+        box.innerHTML += `
+            <div class="stock-card">
+                <h3>${p.stock}</h3>
+                <p>💰 Invested: ₹${p.amount}</p>
+                <p>📊 Shares: ${p.shares}</p>
+            </div>
+        `;
+    });
+
+}
+
+/* BACK */
+function back() {
+    window.location.href = "../index.html";
+}
+
+</script>
+
+</body>
+</html>

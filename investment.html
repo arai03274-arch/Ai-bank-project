@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Investments</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="investment-page">
+
+<button class="back-btn" onclick="back()">⬅ Back</button>
+
+<div class="container">
+    <div class="glass">
+
+        <h1>📊 Investment Dashboard</h1>
+
+        <div class="stock-grid">
+
+            <div class="stock-card" onclick="openStock('Reliance', 2500)">
+                <h3>Reliance</h3>
+                <p>₹2500/share</p>
+                <canvas id="c1"></canvas>
+            </div>
+
+            <div class="stock-card" onclick="openStock('TCS', 3200)">
+                <h3>TCS</h3>
+                <p>₹3200/share</p>
+                <canvas id="c2"></canvas>
+            </div>
+
+            <div class="stock-card" onclick="openStock('Infosys', 1500)">
+                <h3>Infosys</h3>
+                <p>₹1500/share</p>
+                <canvas id="c3"></canvas>
+            </div>
+
+            <div class="stock-card" onclick="openStock('HDFC Bank', 1700)">
+                <h3>HDFC Bank</h3>
+                <p>₹1700/share</p>
+                <canvas id="c4"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-box">
+
+        <h2 id="stockName"></h2>
+        <p id="price"></p>
+
+        <input type="number" id="amount" placeholder="Enter amount">
+
+        <p id="shares"></p>
+
+        <button onclick="calculate()">Calculate Shares</button>
+        <button onclick="invest()">Invest</button>
+        <button onclick="closePopup()">Cancel</button>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+let selectedStock = "";
+let selectedPrice = 0;
+
+/* OPEN STOCK */
+function openStock(name, price) {
+    selectedStock = name;
+    selectedPrice = price;
+
+    document.getElementById("popup").style.display = "flex";
+    document.getElementById("stockName").innerText = name;
+    document.getElementById("price").innerText = "Price: ₹" + price;
+}
+
+/* CLOSE POPUP */
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+/* CALCULATE SHARES */
+function calculate() {
+    let amt = document.getElementById("amount").value;
+    let shares = Math.floor(amt / selectedPrice);
+
+    document.getElementById("shares").innerText =
+        "You can buy " + shares + " shares";
+}
+
+/* INVEST FUNCTION (FINAL FIXED) */
+function invest() {
+    let user = JSON.parse(localStorage.getItem("user"));
+    let amt = parseInt(document.getElementById("amount").value);
+
+    if (!amt || amt <= 0) {
+        alert("❌ Enter valid amount");
+        return;
+    }
+
+    if (!selectedStock || selectedPrice === 0) {
+        alert("❌ Select stock first");
+        return;
+    }
+
+    if (amt > user.balance) {
+        alert("❌ Insufficient Balance");
+        return;
+    }
+
+    let shares = Math.floor(amt / selectedPrice);
+
+    user.balance -= amt;
+
+    if (!user.portfolio) user.portfolio = [];
+
+    user.portfolio.push({
+        stock: selectedStock,
+        amount: amt,
+        shares: shares
+    });
+
+    user.history.push("Invested ₹" + amt + " in " + selectedStock);
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    alert("✅ Investment Successful");
+
+    window.location.href = "../index.html";
+}
+
+/* BACK */
+function back() {
+    window.location.href = "../index.html";
+}
+
+/* GRAPH */
+function createChart(id, data) {
+    new Chart(document.getElementById(id), {
+        type: 'line',
+        data: {
+            labels: ["1Y","2Y","3Y","4Y","5Y"],
+            datasets: [{
+                data: data,
+                borderColor: "cyan",
+                fill: false
+            }]
+        },
+        options: {
+            plugins: {legend: {display:false}},
+            scales: {y:{display:false}, x:{display:false}}
+        }
+    });
+}
+
+createChart("c1", [10,20,35,50,70]);
+createChart("c2", [15,25,30,45,60]);
+createChart("c3", [8,18,28,40,55]);
+createChart("c4", [12,22,33,48,65]);
+
+</script>
+
+</body>
+</html>

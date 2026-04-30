@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deposit</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="deposit-page">
+
+<!-- BACK BUTTON -->
+<button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+<div class="page-center">
+
+    <div class="glass-card">
+
+        <h2>💰 Deposit Money</h2>
+
+        <input type="number" id="amount" placeholder="Enter amount">
+
+        <button onclick="deposit()">Deposit</button>
+
+        <p id="msg"></p>
+
+    </div>
+
+</div>
+
+<script>
+function goBack() {
+    window.location.href = "../index.html";
+}
+
+function deposit() {
+    let amt = parseInt(document.getElementById("amount").value);
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if (!amt || amt <= 0) {
+        document.getElementById("msg").innerText = "❌ Invalid amount";
+        return;
+    }
+
+    user.balance += amt;
+    user.history.push("Deposit ₹" + amt);
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    document.getElementById("msg").innerText = "✅ Success";
+
+    setTimeout(() => {
+        window.location.href = "../index.html";
+    }, 800);
+}
+</script>
+
+</body>
+</html>
